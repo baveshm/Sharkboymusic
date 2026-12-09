@@ -316,6 +316,7 @@ fetch('assets/manifest.json?v=' + Date.now())
 
     // Curate distinct scenes and crops so the gallery does not feel repetitive.
     const preferredPhotoNames = [
+      'gallery-asahi-after-5.webp',
       'gallery-orange-performance.jpg',
       'gallery-crowd-wide.jpg',
       'gallery-green-motion.jpg',
@@ -327,6 +328,7 @@ fetch('assets/manifest.json?v=' + Date.now())
       'gallery-shark-1.webp',
     ];
     const photoAltText = {
+      'gallery-asahi-after-5.webp': 'DJ Sharkboy performing at Asahi After 5 at The Private Museum',
       'gallery-orange-performance.jpg': 'DJ Sharkboy performing under orange stage lights',
       'gallery-crowd-wide.jpg': 'DJ Sharkboy facing the dance floor during a club set',
       'gallery-green-motion.jpg': 'DJ Sharkboy moving to the music behind the decks',
