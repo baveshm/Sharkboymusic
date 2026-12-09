@@ -194,6 +194,29 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   goTo(0);
 })();
 
+// ─── Slow client-logo ribbon ────────────────────────────────────────────────
+
+(function initBrandMarquee() {
+  const marquee = document.querySelector('.brand-marquee');
+  if (!marquee) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false;
+
+  function updateMotion() {
+    marquee.classList.toggle('is-running', inView && !document.hidden && !reduceMotion.matches);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    updateMotion();
+  }, { threshold: 0.05 });
+
+  observer.observe(marquee);
+  document.addEventListener('visibilitychange', updateMotion);
+  reduceMotion.addEventListener?.('change', updateMotion);
+})();
+
 // ─── Scroll reveal ────────────────────────────────────────────────────────────
 
 (function initReveal() {

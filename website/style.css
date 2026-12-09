@@ -150,6 +150,11 @@ footer{background:var(--ink);color:#fff;padding:78px 0 34px}.footer-inner{displa
 }
 
 /* native brand colour treatment */
+.brand-marquee{overflow:hidden;margin:0 0 clamp(52px,6vw,78px);padding:26px 0;border-top:1px solid rgba(8,8,8,.18);border-bottom:1px solid rgba(8,8,8,.18);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.brand-marquee-track{display:flex;width:max-content;transform:translate3d(0,0,0);animation:brandMarquee 42s linear infinite;animation-play-state:paused;will-change:transform}.brand-marquee.is-running .brand-marquee-track{animation-play-state:running}.brand-marquee:hover .brand-marquee-track{animation-play-state:paused}
+.brand-marquee-group{display:flex;flex:none;align-items:center;gap:clamp(64px,7vw,108px);padding-right:clamp(64px,7vw,108px)}
+.brand-marquee-logo{flex:none;height:48px;min-width:112px;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:var(--ink)}.brand-marquee-logo img{display:block;width:auto;max-width:148px;max-height:42px;object-fit:contain}.brand-marquee-asahi img{max-width:126px}.brand-marquee-ey img{max-height:46px}.brand-marquee-hcl img{max-width:150px}.brand-marquee-bitgo img{max-width:132px}.brand-marquee-wordmark{font-size:1.45rem;font-weight:600;letter-spacing:-.025em}.brand-marquee-wordmark.brand-julius{color:#9165c8;font-family:Georgia,serif;font-weight:400}.brand-marquee-wordmark.brand-burberry{color:#8c6d4f;font-size:1.26rem;letter-spacing:.08em}.brand-marquee-wordmark.brand-yacht{color:#a78327;font-size:1.22rem;font-weight:500;letter-spacing:.12em}.brand-marquee-wordmark.brand-pa{color:#df3f4c;font-size:1.15rem;font-weight:500}
+@keyframes brandMarquee{to{transform:translate3d(-50%,0,0)}}
 .brand-proof{--brand-accent:#f04b3a;background:#f2f0ea;color:var(--ink)}
 .brand-proof-intro p{color:#4f5158}
 .brand-deck{border-color:rgba(8,8,8,.18)}
@@ -167,4 +172,6 @@ footer{background:var(--ink);color:#fff;padding:78px 0 34px}.footer-inner{displa
 .brand-deck-arrow:hover,.brand-deck-arrow:focus-visible{color:var(--brand-accent);border-color:var(--brand-accent)}
 .brand-deck-nav button::after{background:var(--brand-accent)}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal,.hero-name span{opacity:1;transform:none}.hero-bg{clip-path:none;transform:none}}
+@media(max-width:720px){.brand-marquee{margin-inline:-20px;margin-bottom:46px;padding:20px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.brand-marquee-track{animation-duration:34s}.brand-marquee-group{gap:52px;padding-right:52px}.brand-marquee-logo{height:42px;min-width:96px}.brand-marquee-logo img{max-width:124px;max-height:36px}.brand-marquee-asahi img{max-width:108px}.brand-marquee-ey img{max-height:40px}.brand-marquee-hcl img{max-width:126px}.brand-marquee-bitgo img{max-width:112px}.brand-marquee-wordmark{font-size:1.2rem}.brand-marquee-wordmark.brand-burberry{font-size:1.08rem}.brand-marquee-wordmark.brand-yacht{font-size:1.02rem}.brand-marquee-wordmark.brand-pa{font-size:.98rem}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal,.hero-name span{opacity:1;transform:none}.hero-bg{clip-path:none;transform:none}.brand-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.brand-marquee-track{animation:none!important;transform:none!important}.brand-marquee-group[aria-hidden="true"]{display:none}}
