@@ -44,17 +44,6 @@ function closeMobile() {
   document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false');
 }
 
-// ─── Gigs tabs ────────────────────────────────────────────────────────────────
-
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-  });
-});
-
 // ─── Brand pitch deck ───────────────────────────────────────────────────────
 
 (function initBrandDeck() {
@@ -217,6 +206,36 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   marquees.forEach(marquee => observer.observe(marquee));
   document.addEventListener('visibilitychange', updateMotion);
   reduceMotion.addEventListener?.('change', updateMotion);
+})();
+
+// ─── Full gig index ─────────────────────────────────────────────────────────
+
+(function initGigIndex() {
+  const dialog = document.getElementById('gigArchive');
+  const openButton = document.getElementById('gigArchiveOpen');
+  const closeButton = dialog?.querySelector('.gig-index-close');
+  if (!dialog || !openButton || !closeButton) return;
+
+  function closeIndex() {
+    dialog.close();
+  }
+
+  openButton.addEventListener('click', () => {
+    dialog.showModal();
+    document.documentElement.classList.add('gig-index-open');
+    document.body.classList.add('gig-index-open');
+    closeButton.focus();
+  });
+
+  closeButton.addEventListener('click', closeIndex);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) closeIndex();
+  });
+  dialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('gig-index-open');
+    document.body.classList.remove('gig-index-open');
+    openButton.focus({ preventScroll: true });
+  });
 })();
 
 // ─── Scroll reveal ────────────────────────────────────────────────────────────
