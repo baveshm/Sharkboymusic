@@ -196,23 +196,25 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 
 // ─── Slow client-logo ribbon ────────────────────────────────────────────────
 
-(function initBrandMarquee() {
-  const marquee = document.querySelector('.brand-marquee');
-  if (!marquee) return;
+(function initMovingMarquees() {
+  const marquees = document.querySelectorAll('.brand-marquee, .work-marquee');
+  if (!marquees.length) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let inView = false;
+  const visible = new WeakMap();
 
   function updateMotion() {
-    marquee.classList.toggle('is-running', inView && !document.hidden && !reduceMotion.matches);
+    marquees.forEach(marquee => {
+      marquee.classList.toggle('is-running', visible.get(marquee) && !document.hidden && !reduceMotion.matches);
+    });
   }
 
   const observer = new IntersectionObserver(entries => {
-    inView = entries[0].isIntersecting;
+    entries.forEach(entry => visible.set(entry.target, entry.isIntersecting));
     updateMotion();
   }, { threshold: 0.05 });
 
-  observer.observe(marquee);
+  marquees.forEach(marquee => observer.observe(marquee));
   document.addEventListener('visibilitychange', updateMotion);
   reduceMotion.addEventListener?.('change', updateMotion);
 })();

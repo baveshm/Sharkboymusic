@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/static/sharkboy-logo.png?v=3" type="image/png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=25" />
   <link rel="stylesheet" href="depth-intro.css?v=16" />
 </head>
 <body class="intro-locked depth-active">
@@ -241,6 +241,17 @@
       <span class="section-label">03 / Selected work</span>
       <h2 class="section-heading">Rooms that moved.</h2>
 
+      <div class="work-marquee" aria-label="Selected gigs and collaborations">
+        <div class="work-marquee-track">
+          <div class="work-marquee-group">
+            <span>Asahi After 5</span><span>Yacht Luxe</span><span>NUS Supernova</span><span>Snowrave</span><span>Burberry</span><span>Ride The Waves</span><span>BitGo</span><span>Ark 11</span>
+          </div>
+          <div class="work-marquee-group" aria-hidden="true">
+            <span>Asahi After 5</span><span>Yacht Luxe</span><span>NUS Supernova</span><span>Snowrave</span><span>Burberry</span><span>Ride The Waves</span><span>BitGo</span><span>Ark 11</span>
+          </div>
+        </div>
+      </div>
+
       <div class="gigs-tabs">
         <button class="tab-btn active" data-tab="clubs">Highlights</button>
         <button class="tab-btn" data-tab="corporate">Corporate &amp; Brand</button>
@@ -279,11 +290,8 @@
           <div class="gig-card accent"><div class="gig-info"><span class="gig-tag">VIP</span><h4>Velvet Affair Networking</h4><p>Singapore</p></div></div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="brand-proof" aria-labelledby="brandProofTitle">
-    <div class="container">
+      <div class="brand-proof" aria-labelledby="brandProofTitle">
       <div class="brand-proof-head">
         <h2 id="brandProofTitle">Brands in<br>the room.</h2>
         <div class="brand-proof-intro">
@@ -367,6 +375,7 @@
         <button type="button" role="tab" aria-selected="false" data-brand-slide="5">BitGo</button>
         <button type="button" role="tab" aria-selected="false" data-brand-slide="6">Yacht Luxe</button>
         <button type="button" role="tab" aria-selected="false" data-brand-slide="7">People's Association</button>
+      </div>
       </div>
     </div>
   </section>
@@ -512,6 +521,6 @@
   </footer>
 
   <script src="depth-intro.js?v=16"></script>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
