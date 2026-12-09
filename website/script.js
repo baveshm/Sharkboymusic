@@ -55,6 +55,144 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
+// ─── Brand pitch deck ───────────────────────────────────────────────────────
+
+(function initBrandDeck() {
+  const deck = document.getElementById('brandDeck');
+  if (!deck) return;
+
+  const track = deck.querySelector('.brand-deck-track');
+  const slides = Array.from(deck.querySelectorAll('.brand-slide'));
+  const tabs = Array.from(document.querySelectorAll('[data-brand-slide]'));
+  const previous = document.querySelector('.brand-deck-prev');
+  const next = document.querySelector('.brand-deck-next');
+  const currentLabel = document.getElementById('brandCurrent');
+  const totalLabel = document.getElementById('brandTotal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let timer = null;
+  let inView = false;
+  let paused = false;
+  let pointerId = null;
+  let startX = 0;
+  let dragX = 0;
+  let dragged = false;
+
+  totalLabel.textContent = String(slides.length).padStart(2, '0');
+
+  function stopAutoPlay() {
+    window.clearInterval(timer);
+    timer = null;
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    if (!inView || paused || reduceMotion.matches || document.hidden) return;
+    timer = window.setInterval(() => goTo(current + 1), 4600);
+  }
+
+  function goTo(index, fromUser = false) {
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translate3d(${-current * 100}%, 0, 0)`;
+    currentLabel.textContent = String(current + 1).padStart(2, '0');
+
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+      slide.tabIndex = active ? 0 : -1;
+    });
+
+    tabs.forEach((tab, tabIndex) => {
+      const active = tabIndex === current;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    const activeTab = tabs[current];
+    const tabList = activeTab?.parentElement;
+    if (activeTab && tabList) {
+      const targetLeft = activeTab.offsetLeft - (tabList.clientWidth - activeTab.offsetWidth) / 2;
+      tabList.scrollTo({ left: targetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+    if (fromUser) startAutoPlay();
+  }
+
+  previous.addEventListener('click', () => goTo(current - 1, true));
+  next.addEventListener('click', () => goTo(current + 1, true));
+  tabs.forEach(tab => tab.addEventListener('click', () => goTo(Number(tab.dataset.brandSlide), true)));
+
+  deck.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      goTo(current - 1, true);
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      goTo(current + 1, true);
+    }
+  });
+
+  deck.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || event.target.closest('button')) return;
+    pointerId = event.pointerId;
+    startX = event.clientX;
+    dragX = 0;
+    dragged = false;
+    deck.setPointerCapture(pointerId);
+    deck.classList.add('is-dragging');
+    paused = true;
+    stopAutoPlay();
+  });
+
+  deck.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointerId) return;
+    dragX = event.clientX - startX;
+    if (Math.abs(dragX) > 8) dragged = true;
+    track.style.transform = `translate3d(calc(${-current * 100}% + ${dragX}px), 0, 0)`;
+  });
+
+  function finishDrag(event) {
+    if (event.pointerId !== pointerId) return;
+    pointerId = null;
+    deck.classList.remove('is-dragging');
+    paused = deck.matches(':hover') || deck.contains(document.activeElement);
+    if (dragX < -48) goTo(current + 1, true);
+    else if (dragX > 48) goTo(current - 1, true);
+    else goTo(current, true);
+  }
+
+  deck.addEventListener('pointerup', finishDrag);
+  deck.addEventListener('pointercancel', finishDrag);
+  deck.addEventListener('click', event => {
+    if (!dragged) return;
+    event.preventDefault();
+    dragged = false;
+  });
+
+  const proof = deck.closest('.brand-proof');
+  proof.addEventListener('mouseenter', () => { paused = true; stopAutoPlay(); });
+  proof.addEventListener('mouseleave', () => { paused = false; startAutoPlay(); });
+  proof.addEventListener('focusin', () => { paused = true; stopAutoPlay(); });
+  proof.addEventListener('focusout', event => {
+    if (proof.contains(event.relatedTarget)) return;
+    paused = false;
+    startAutoPlay();
+  });
+
+  document.addEventListener('visibilitychange', startAutoPlay);
+  reduceMotion.addEventListener?.('change', startAutoPlay);
+
+  const observer = new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    if (inView) startAutoPlay();
+    else stopAutoPlay();
+  }, { threshold: 0.35 });
+  observer.observe(proof);
+
+  goTo(0);
+})();
+
 // ─── Scroll reveal ────────────────────────────────────────────────────────────
 
 (function initReveal() {
