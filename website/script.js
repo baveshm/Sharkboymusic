@@ -95,6 +95,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     current = (index + slides.length) % slides.length;
     track.style.transform = `translate3d(${-current * 100}%, 0, 0)`;
     currentLabel.textContent = String(current + 1).padStart(2, '0');
+    proof.style.setProperty('--brand-accent', slides[current].dataset.color || '#7fa6ff');
 
     slides.forEach((slide, slideIndex) => {
       const active = slideIndex === current;
