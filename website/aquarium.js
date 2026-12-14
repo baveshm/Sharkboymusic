@@ -11,7 +11,8 @@
   const bubbles=Array.from({length:33},(_,i)=>({x:(i*17%101)/101,y:(i*23%97)/97,vx:0,vy:0,r:1+i%5}));
   let w=1,h=1,dpr=1,frame=0,last=0,time=0,tiltX=0,tiltY=0,driftX=0,driftY=0;
   let windowX=window.screenX,windowY=window.screenY,windowDriftX=0,windowDriftY=0;
-  let pending=false,motion=false,seen=false,firstBeta=null,lastShake=0,drag=null,lastPointer=null;
+  let pending=false,motion=false,seen=false,firstBeta=null,lastShake=-Infinity,drag=null,lastPointer=null;
+  let gravity=null,lastMotion=-Infinity,previousTilt=null,sensorTimer=0;
   function splash(x,amount){
     if(reduce.matches)return;
     const center=Math.round(Math.max(0,Math.min(1,x))* (surface.length-1));
@@ -21,31 +22,63 @@
     const a=(screen.orientation?.angle??window.orientation??0)*Math.PI/180;
     return [x*Math.cos(a)+y*Math.sin(a),-x*Math.sin(a)+y*Math.cos(a)];
   }
-  function sensorReady(){seen=true;button.textContent='Disable tilt';hint.textContent='Tilt or gently shake to move the water.';}
+  function sensorReady(){seen=true;hint.textContent='Motion on. Tilt or gently shake the phone.';}
   function orient(e){
     if(!motion||!isOpen()||!Number.isFinite(e.gamma)||!Number.isFinite(e.beta))return;
     if(firstBeta===null)firstBeta=e.beta;
     const [x,y]=screenVector(clamp(e.gamma/38,1),clamp((e.beta-firstBeta)/34,1));
+    const now=performance.now();
+    if(previousTilt && now-lastMotion>350){
+      const elapsed=now-previousTilt.now;
+      if(elapsed>0&&elapsed<250) {
+        const dx=x-previousTilt.x,dy=y-previousTilt.y;
+        if(Math.hypot(dx,dy)>.12) slosh(dx*20,dy*20,0,now,2.4);
+      }
+    }
+    previousTilt={x,y,now};
     tiltX=x;tiltY=y;if(!seen)sensorReady();
   }
+  function readAxes(value){
+    const axes=[value?.x,value?.y,value?.z];
+    return axes.some(Number.isFinite)?axes.map(v=>Number.isFinite(v)?v:0):null;
+  }
   function shake(e){
-    if(!motion||!isOpen()||!e.acceleration)return;
-    const {x,y,z}=e.acceleration;
-    if(![x,y,z].some(Number.isFinite)||Math.hypot(x||0,y||0,z||0)<4.5||performance.now()-lastShake<180)return;
-    lastShake=performance.now();
-    const [sx,sy]=screenVector(x||0,-(y||0));
-    impulse(sx>=0?.72:.28,clamp(sx/12,1)*.22,clamp(sy/12,1)*.19,clamp(Math.hypot(x||0,y||0,z||0)*24,410));
+    if(!motion||!isOpen())return;
+    const now=performance.now();
+    let axes=readAxes(e.acceleration);
+    const raw=readAxes(e.accelerationIncludingGravity);
+    if(raw){
+      if(!gravity||now-lastMotion>350) gravity=raw.slice();
+      const linear=raw.map((v,i)=>v-gravity[i]);
+      gravity=gravity.map((v,i)=>v+linear[i]*.14);
+      if(!axes||Math.hypot(...linear)>Math.hypot(...axes))axes=linear;
+    }
+    if(!axes)return;
+    lastMotion=now;
     if(!seen)sensorReady();
+    slosh(axes[0],-axes[1],axes[2],now,2.5);
+  }
+  function slosh(x,y,z,now,threshold){
+    const strength=Math.hypot(x,y,z);
+    if(strength<threshold||now-lastShake<130)return;
+    lastShake=now;
+    const [sx,sy]=screenVector(x,y);
+    const side=Math.abs(sx)>.6?Math.sign(sx):(Math.sin(now*.01)>0?1:-1);
+    windowDriftX=clamp(windowDriftX+side*Math.min(.85,strength/10),1);
+    windowDriftY=clamp(windowDriftY+sy/12,1);
+    impulse(side>0?.74:.26,clamp(sx/10,1)*.28,clamp(sy/10,1)*.23,Math.min(720,190+strength*55));
   }
   function impulse(at,dx,dy,wave){
     splash(at,wave);
     for(const item of [...fish,...bubbles]){const weight=1/(1+Math.abs(item.x-at)*3);item.vx+=dx*weight;item.vy+=dy*weight;}
   }
   function setMotion(on){
+    clearTimeout(sensorTimer);
     motion=on;seen=false;firstBeta=null;tiltX=tiltY=0;
+    gravity=previousTilt=null;lastMotion=lastShake=-Infinity;
     if(on){window.addEventListener('deviceorientation',orient);window.addEventListener('devicemotion',shake);}
     else{window.removeEventListener('deviceorientation',orient);window.removeEventListener('devicemotion',shake);}
-    button.textContent=on?'Disable tilt':'Enable tilt'; button.setAttribute('aria-pressed',String(on));
+    button.textContent=on?'Turn off phone motion':'Enable phone motion'; button.setAttribute('aria-pressed',String(on));
   }
   button.addEventListener('click',async()=>{
     if(pending)return;
@@ -53,17 +86,19 @@
     pending=true;
     try {
       if(!isSecureContext)throw Error('HTTPS required');
-      const requests=[window.DeviceOrientationEvent,window.DeviceMotionEvent]
-        .filter(type=>typeof type?.requestPermission==='function').map(type=>type.requestPermission());
-      const results=await Promise.allSettled(requests);
-      if(results.length&&!results.some(r=>r.status==='fulfilled'&&r.value==='granted'))throw Error('Motion unavailable');
+      const permission=[window.DeviceMotionEvent,window.DeviceOrientationEvent]
+        .find(type=>typeof type?.requestPermission==='function');
+      if(permission&&await permission.requestPermission()!=='granted')throw Error('Motion unavailable');
       if(reduce.matches||gate.classList.contains('dismissed'))return;
-      setMotion(true);hint.textContent='Tilt your phone to start. You can also drag the water.';
-      setTimeout(()=>{if(motion&&!seen)hint.textContent='No motion detected yet. Drag the water instead.';},2200);
-    }catch{hint.textContent='Tilt is unavailable here. Drag the water to stir it.';}
+      setMotion(true);hint.textContent='Waiting for phone motion. Try tilting gently.';
+      sensorTimer=setTimeout(()=>{if(motion&&!seen){setMotion(false);hint.textContent='No motion detected. Try Safari or Chrome, or drag the water.';}},3500);
+    }catch{hint.textContent='Motion access is unavailable here. Try Safari or Chrome, or drag the water.';}
     finally{pending=false;}
   });
-  function supportsTilt(){button.hidden=reduce.matches||!coarse.matches||!(window.DeviceOrientationEvent||window.DeviceMotionEvent);}
+  function supportsTilt(){
+    button.hidden=reduce.matches||!(coarse.matches||navigator.maxTouchPoints>0)||!(window.DeviceOrientationEvent||window.DeviceMotionEvent);
+    if(!motion&&!button.hidden)hint.textContent='Enable phone motion to tilt or shake the water.';
+  }
   function isOpen(){return !gate.classList.contains('dismissed')&&!document.getElementById('fishGame').open&&!document.hidden;}
   gate.addEventListener('pointerdown',e=>{
     if(e.target.closest('button')||reduce.matches)return;
