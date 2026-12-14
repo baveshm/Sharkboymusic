@@ -327,12 +327,23 @@ html.gig-index-locked,body.gig-index-locked{width:100%;max-width:100vw;overflow:
 #gigs .brand-deck-controls{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
 #gigs .brand-deck-arrow{display:grid;place-items:center;width:44px;min-width:44px;height:44px;border:1px solid #9bb4ff4a;border-radius:50%;background:#152346}
 #gigs .brand-deck-arrow svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#gigs .brand-deck-caption{display:none}
 
 @media(max-width:950px){
   .service-card{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 }
 
 @media(max-width:720px){
+  #gigs{padding-block:clamp(48px,10vw,66px)}
+  #gigs .brand-proof-head{margin-bottom:23px}
+  #gigs .brand-marquee{padding-block:9px;margin-bottom:12px}
+  #gigs .brand-deck-controls{align-items:center;gap:8px;margin:0 0 10px}
+  #gigs .brand-deck-caption{display:block;margin-right:auto;color:#c7d2f0;font-size:.94rem;font-weight:500}
+  #gigs .brand-deck-arrow:active{background:#284380}
+  #gigs .brand-slide{min-height:clamp(282px,76vw,345px);gap:16px;padding-block:24px}
+  #gigs .brand-deck-nav{scrollbar-width:thin;scrollbar-color:#8da6ed #111b39;overscroll-behavior-inline:contain}
+  #gigs .brand-deck-nav::-webkit-scrollbar{display:block;height:4px;background:#111b39}
+  #gigs .brand-deck-nav::-webkit-scrollbar-thumb{border-radius:4px;background:#8da6ed}
   #services .section-intro{grid-template-columns:1fr;gap:18px}
   #services .section-intro p{margin-top:0;justify-self:start}
   .service-card{grid-template-columns:minmax(0,1fr)}

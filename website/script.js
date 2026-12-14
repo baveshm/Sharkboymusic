@@ -55,6 +55,9 @@ function closeMobile() {
   const tabs = Array.from(document.querySelectorAll('[data-brand-slide]'));
   const previous = document.querySelector('.brand-deck-prev');
   const next = document.querySelector('.brand-deck-next');
+  const controls = next.parentElement;
+  const tabList = tabs[0].parentElement;
+  const mobile = window.matchMedia('(max-width: 720px)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let pointerId = null;
@@ -62,6 +65,15 @@ function closeMobile() {
   let startY = 0;
   let dragX = 0;
   let dragged = false;
+
+  function placeControls() {
+    const focused = controls.contains(document.activeElement) ? document.activeElement : null;
+    if (mobile.matches) deck.before(controls);
+    else tabList.after(controls);
+    focused?.focus({ preventScroll: true });
+  }
+  placeControls();
+  mobile.addEventListener?.('change', placeControls);
 
   function goTo(index) {
     current = (index + slides.length) % slides.length;

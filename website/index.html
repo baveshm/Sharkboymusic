@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/static/sharkboy-logo.png?v=3" type="image/png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=34" />
+  <link rel="stylesheet" href="style.css?v=brand-mobile-1" />
   <link rel="stylesheet" href="depth-intro.css?v=16" />
   <link rel="stylesheet" href="ice-fishing.css?v=4" />
 </head>
@@ -360,9 +360,10 @@
         <button type="button" role="tab" aria-selected="false" data-brand-slide="6">Yacht Luxe</button>
         <button type="button" role="tab" aria-selected="false" data-brand-slide="7">People's Association</button>
       </div>
-      <div class="brand-deck-controls" aria-label="Brand showcase controls">
-        <button class="brand-deck-arrow brand-deck-prev" type="button" aria-label="Previous brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-        <button class="brand-deck-arrow brand-deck-next" type="button" aria-label="Next brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+      <div class="brand-deck-controls" role="group" aria-label="Brand showcase controls">
+        <span class="brand-deck-caption">Featured brands</span>
+        <button class="brand-deck-arrow brand-deck-prev" type="button" aria-label="Previous brand" aria-controls="brandDeck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button class="brand-deck-arrow brand-deck-next" type="button" aria-label="Next brand" aria-controls="brandDeck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
       </div>
       </div>
     </div>
@@ -569,7 +570,7 @@
   </footer>
 
   <script src="depth-intro.js?v=17"></script>
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=brand-mobile-1"></script>
   <script src="aquarium.js?v=4"></script>
   <script src="ice-fishing.js?v=4"></script>
 </body>
