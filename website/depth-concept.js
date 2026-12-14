@@ -1,7 +1,6 @@
 (() => {
   const experience = document.getElementById('depthExperience');
   const root = document.documentElement;
-  const currentScene = document.querySelector('.scene-current');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const video = document.querySelector('.film-layer video');
   const soundGate = document.getElementById('soundGate');
@@ -120,9 +119,6 @@
     root.style.setProperty('--final', final.toFixed(4));
     root.style.setProperty('--mx', renderedMouseX.toFixed(3));
     root.style.setProperty('--my', renderedMouseY.toFixed(3));
-
-    const scene = progress < 0.33 ? '01' : progress < 0.7 ? '02' : '03';
-    if (currentScene.textContent !== scene) currentScene.textContent = scene;
 
     if (
       Math.abs(target - progress) > 0.0005 ||

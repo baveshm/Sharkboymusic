@@ -8,7 +8,6 @@
   const soundToggle = document.getElementById('introSoundToggle');
   const soundToggleLabel = soundToggle.querySelector('b');
   const replayButtons = document.querySelectorAll('[data-replay-experience]');
-  const currentScene = document.querySelector('.integrated-current');
   const embeddedContinue = document.getElementById('embeddedContinue');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const embeddedBrowser = /Telegram|WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)|WebView/i.test(navigator.userAgent || '') ||
@@ -256,9 +255,6 @@
     root.style.setProperty('--d-my', renderedMouseY.toFixed(3));
 
     syncExperienceVolume();
-
-    const scene = progress < 0.33 ? '01' : progress < 0.7 ? '02' : '03';
-    if (currentScene.textContent !== scene) currentScene.textContent = scene;
 
     if (
       Math.abs(target - progress) > 0.0005 ||

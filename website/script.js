@@ -55,36 +55,17 @@ function closeMobile() {
   const tabs = Array.from(document.querySelectorAll('[data-brand-slide]'));
   const previous = document.querySelector('.brand-deck-prev');
   const next = document.querySelector('.brand-deck-next');
-  const currentLabel = document.getElementById('brandCurrent');
-  const totalLabel = document.getElementById('brandTotal');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-  let timer = null;
-  let inView = false;
-  let paused = false;
   let pointerId = null;
   let startX = 0;
+  let startY = 0;
   let dragX = 0;
   let dragged = false;
 
-  totalLabel.textContent = String(slides.length).padStart(2, '0');
-
-  function stopAutoPlay() {
-    window.clearInterval(timer);
-    timer = null;
-  }
-
-  function startAutoPlay() {
-    stopAutoPlay();
-    if (!inView || paused || reduceMotion.matches || document.hidden) return;
-    timer = window.setInterval(() => goTo(current + 1), 4600);
-  }
-
-  function goTo(index, fromUser = false) {
+  function goTo(index) {
     current = (index + slides.length) % slides.length;
     track.style.transform = `translate3d(${-current * 100}%, 0, 0)`;
-    currentLabel.textContent = String(current + 1).padStart(2, '0');
-    proof.style.setProperty('--brand-accent', slides[current].dataset.color || '#7fa6ff');
 
     slides.forEach((slide, slideIndex) => {
       const active = slideIndex === current;
@@ -105,21 +86,20 @@ function closeMobile() {
       const targetLeft = activeTab.offsetLeft - (tabList.clientWidth - activeTab.offsetWidth) / 2;
       tabList.scrollTo({ left: targetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     }
-    if (fromUser) startAutoPlay();
   }
 
-  previous.addEventListener('click', () => goTo(current - 1, true));
-  next.addEventListener('click', () => goTo(current + 1, true));
-  tabs.forEach(tab => tab.addEventListener('click', () => goTo(Number(tab.dataset.brandSlide), true)));
+  previous.addEventListener('click', () => goTo(current - 1));
+  next.addEventListener('click', () => goTo(current + 1));
+  tabs.forEach(tab => tab.addEventListener('click', () => goTo(Number(tab.dataset.brandSlide))));
 
   deck.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      goTo(current - 1, true);
+      goTo(current - 1);
     }
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      goTo(current + 1, true);
+      goTo(current + 1);
     }
   });
 
@@ -127,18 +107,20 @@ function closeMobile() {
     if (event.button !== 0 || event.target.closest('button')) return;
     pointerId = event.pointerId;
     startX = event.clientX;
+    startY = event.clientY;
     dragX = 0;
     dragged = false;
-    deck.setPointerCapture(pointerId);
-    deck.classList.add('is-dragging');
-    paused = true;
-    stopAutoPlay();
   });
 
   deck.addEventListener('pointermove', event => {
     if (event.pointerId !== pointerId) return;
     dragX = event.clientX - startX;
-    if (Math.abs(dragX) > 8) dragged = true;
+    if (!dragged) {
+      if (Math.abs(dragX) < 8 || Math.abs(dragX) <= Math.abs(event.clientY - startY)) return;
+      dragged = true;
+      deck.setPointerCapture(pointerId);
+      deck.classList.add('is-dragging');
+    }
     track.style.transform = `translate3d(calc(${-current * 100}% + ${dragX}px), 0, 0)`;
   });
 
@@ -146,39 +128,17 @@ function closeMobile() {
     if (event.pointerId !== pointerId) return;
     pointerId = null;
     deck.classList.remove('is-dragging');
-    paused = deck.matches(':hover') || deck.contains(document.activeElement);
-    if (dragX < -48) goTo(current + 1, true);
-    else if (dragX > 48) goTo(current - 1, true);
-    else goTo(current, true);
+    if (event.type === 'pointerup' && dragged && Math.abs(dragX) > 48) goTo(current + (dragX < 0 ? 1 : -1));
+    else goTo(current);
   }
 
   deck.addEventListener('pointerup', finishDrag);
   deck.addEventListener('pointercancel', finishDrag);
   deck.addEventListener('click', event => {
-    if (!dragged) return;
+    if (!dragged || event.detail === 0) return;
     event.preventDefault();
     dragged = false;
   });
-
-  const proof = deck.closest('.brand-proof');
-  proof.addEventListener('mouseenter', () => { paused = true; stopAutoPlay(); });
-  proof.addEventListener('mouseleave', () => { paused = false; startAutoPlay(); });
-  proof.addEventListener('focusin', () => { paused = true; stopAutoPlay(); });
-  proof.addEventListener('focusout', event => {
-    if (proof.contains(event.relatedTarget)) return;
-    paused = false;
-    startAutoPlay();
-  });
-
-  document.addEventListener('visibilitychange', startAutoPlay);
-  reduceMotion.addEventListener?.('change', startAutoPlay);
-
-  const observer = new IntersectionObserver(entries => {
-    inView = entries[0].isIntersecting;
-    if (inView) startAutoPlay();
-    else stopAutoPlay();
-  }, { threshold: 0.35 });
-  observer.observe(proof);
 
   goTo(0);
 })();
@@ -222,8 +182,8 @@ function closeMobile() {
 
   openButton.addEventListener('click', () => {
     dialog.showModal();
-    document.documentElement.classList.add('gig-index-open');
-    document.body.classList.add('gig-index-open');
+    document.documentElement.classList.add('gig-index-locked');
+    document.body.classList.add('gig-index-locked');
     closeButton.focus();
   });
 
@@ -232,8 +192,8 @@ function closeMobile() {
     if (event.target === dialog) closeIndex();
   });
   dialog.addEventListener('close', () => {
-    document.documentElement.classList.remove('gig-index-open');
-    document.body.classList.remove('gig-index-open');
+    document.documentElement.classList.remove('gig-index-locked');
+    document.body.classList.remove('gig-index-locked');
     openButton.focus({ preventScroll: true });
   });
 })();
@@ -356,11 +316,12 @@ function buildCarousel({ trackEl, dotsEl, arrowLeft, arrowRight, slides }) {
   let resizeFrame = null;
   const total = slides.length;
 
-  slides.forEach((_, i) => {
+  slides.forEach((slide, i) => {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    const photo = slide.querySelector('img');
+    dot.setAttribute('aria-label', photo?.alt ? `Show photo: ${photo.alt}` : `Show video: ${slide.dataset.title || 'Sharkboy performance'}`);
     dot.addEventListener('click', () => goTo(i));
     dotsEl.appendChild(dot);
   });
@@ -567,6 +528,14 @@ fetch('assets/manifest.json?v=' + Date.now())
     // ── VIDEO REEL (all from assets/gallery-videos/) ──────────────────────────
     const videoFiles = manifest['gallery-videos'] || [];
     if (videoFiles.length) {
+      const videoTitles = {
+        'web-00-sharkboydraft1.mp4': 'Sharkboy reel',
+        'web-01-performance.mp4': 'Live performance',
+        'web-02-prism.mp4': 'Prism',
+        'web-03-snowrave.mp4': 'Snowrave',
+        'web-04-underwater.mp4': 'Underwater',
+        'web-05-godzilla.mp4': 'Godzilla',
+      };
       const videoPosters = [
         'assets/gallery-photos/gallery-orange-performance.jpg',
         'assets/gallery-photos/gallery-green-motion.jpg',
@@ -578,6 +547,7 @@ fetch('assets/manifest.json?v=' + Date.now())
       const slides = videoFiles.map((src, index) => {
         const div = document.createElement('div');
         div.className = 'video-slide';
+        div.dataset.title = videoTitles[src.split('/').pop()] || 'Sharkboy performance';
 
         const vid = document.createElement('video');
         vid.muted = true;
@@ -624,7 +594,7 @@ fetch('assets/manifest.json?v=' + Date.now())
         const overlay = document.createElement('button');
         overlay.type = 'button';
         overlay.className = 'video-play-btn';
-        overlay.setAttribute('aria-label', `Play performance video ${index + 1}`);
+        overlay.setAttribute('aria-label', `Play ${div.dataset.title}`);
         const btn = document.createElement('span');
         btn.setAttribute('aria-hidden', 'true');
         overlay.appendChild(btn);

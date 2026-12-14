@@ -22,8 +22,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/static/sharkboy-logo.png?v=3" type="image/png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=26" />
+  <link rel="stylesheet" href="style.css?v=33" />
   <link rel="stylesheet" href="depth-intro.css?v=16" />
+  <link rel="stylesheet" href="ice-fishing.css?v=3" />
 </head>
 <body class="intro-locked depth-active">
 
@@ -48,6 +49,7 @@
 
   <div class="intro-sound-gate" id="introSoundGate" role="dialog" aria-labelledby="introSoundTitle" aria-describedby="introSoundDescription">
     <div class="intro-sound-glow" aria-hidden="true"></div>
+    <canvas id="introAquarium" class="intro-aquarium" aria-hidden="true"></canvas>
     <div class="intro-sound-inner">
       <img src="assets/static/sharkboy-logo.png?v=3" alt="" aria-hidden="true" />
       <span>The Sharkboy Experience</span>
@@ -57,8 +59,34 @@
         <button type="button" class="intro-enter-sound" id="introEnterSound">Enter with sound</button>
         <button type="button" class="intro-enter-silent" id="introEnterSilent">Enter without sound</button>
       </div>
+      <button type="button" class="fish-launch" id="fishLaunch">Play Ice Fishing</button>
+      <button type="button" class="fish-launch aquarium-enable" id="aquariumEnable" hidden>Enable tilt</button>
+      <p class="aquarium-hint" id="aquariumHint" role="status">Drag the water to stir it.</p>
     </div>
   </div>
+
+  <dialog class="fish-game" id="fishGame" aria-labelledby="fishTitle">
+    <div class="fish-shell">
+      <header class="fish-header">
+        <div>
+          <h2 id="fishTitle">Ice Fishing</h2>
+          <p id="fishHelp">Move up and down to fish. Reel above the ice and click or tap to bank your catch. Keyboard: ↑ / ↓ and Space.</p>
+        </div>
+        <button class="fish-button" type="button" id="fishExit">Back to intro</button>
+      </header>
+      <div class="fish-water">
+        <canvas id="fishCanvas" tabindex="0" aria-label="Ice Fishing playfield" aria-describedby="fishHelp"></canvas>
+        <div class="fish-cover" id="fishCover">
+          <p id="fishSummary">Fish for 90 seconds. When the shark arrives, leave a yellow fish on your hook underwater, then reel the shark in.</p>
+          <button class="fish-button fish-primary" type="button" id="fishStart" autofocus>Cast your line</button>
+        </div>
+      </div>
+      <footer class="fish-footer">
+        <p id="fishStatus" role="status">The lake is ready.</p>
+        <div class="fish-actions"><span id="fishTimer" role="timer" aria-label="Round time">1:30</span><span id="fishScore">Fish: 0 · Bait: 3</span><button class="fish-button" type="button" id="fishBank">Bank catch</button></div>
+      </footer>
+    </div>
+  </dialog>
 
   <!-- NAV -->
   <nav id="navbar">
@@ -146,9 +174,6 @@
         <span>Scroll for the full experience</span>
         <i><b></b></i>
       </div>
-      <div class="integrated-counter" aria-hidden="true">
-        <span class="integrated-current">01</span><i></i><span>03</span>
-      </div>
       <button type="button" class="embedded-continue" id="embeddedContinue">Next moment</button>
     </div>
   </section>
@@ -166,13 +191,8 @@
           </video>
           <span class="about-light" aria-hidden="true"></span>
         </div>
-        <div class="about-badge">
-          <span class="badge-num">6+</span>
-          <span class="badge-label">Years Exp.</span>
-        </div>
       </div>
       <div class="about-text">
-        <span class="section-label">01 / About</span>
         <h2>Built for<br>the room.</h2>
         <p>
           <strong>DJ Sharkboy</strong> is Xavier Tan, a Singapore-based DJ, MC, and event host with six years behind the decks. His open-format sets move naturally through pop, progressive house, techno, and hardstyle.
@@ -192,14 +212,12 @@
   <section id="services">
     <div class="container">
       <div class="section-intro">
-        <span class="section-label">02 / Services</span>
         <h2 class="section-heading">One presence.<br>Every moment.</h2>
         <p>Music, hosting, and event flow shaped around your crowd and the energy in the room.</p>
       </div>
       <div class="services-grid">
 
         <div class="service-card">
-          <span class="service-number">01</span>
           <h3>DJ Sets</h3>
           <p>Open-format sets that follow the crowd, moving naturally from pop and progressive house to techno and hardstyle.</p>
           <ul class="service-list">
@@ -210,7 +228,6 @@
         </div>
 
         <div class="service-card featured">
-          <span class="service-number">02</span>
           <h3>MC / Host</h3>
           <p>Confident hosting that connects introductions, key moments, and crowd interaction without breaking the energy.</p>
           <ul class="service-list">
@@ -221,7 +238,6 @@
         </div>
 
         <div class="service-card">
-          <span class="service-number">03</span>
           <h3>Event Flow</h3>
           <p>A considered run of show with smooth transitions, clear pacing, and every key moment landing on cue.</p>
           <ul class="service-list">
@@ -238,19 +254,23 @@
   <!-- PAST GIGS -->
   <section id="gigs">
     <div class="container">
-      <span class="section-label">03 / Selected work</span>
-      <h2 class="section-heading">Rooms that moved.</h2>
-
       <div class="brand-proof" aria-labelledby="brandProofTitle">
+      <svg class="brand-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="brandDarkInk" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues=".59 .66 .72 .82 1" />
+              <feFuncG type="table" tableValues=".60 .67 .72 .82 1" />
+              <feFuncB type="table" tableValues=".64 .70 .75 .84 1" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
       <div class="brand-proof-head">
-        <h2 id="brandProofTitle">Brands in<br>the room.</h2>
+        <h2 id="brandProofTitle">Brands in the room.</h2>
         <div class="brand-proof-intro">
-          <p>A rotating selection of brands, rooms, and collaborators from Sharkboy's gig history.</p>
-          <div class="brand-deck-controls" aria-label="Brand showcase controls">
-            <button class="brand-deck-arrow brand-deck-prev" type="button" aria-label="Previous brand">Previous</button>
-            <span class="brand-deck-count" aria-live="polite"><b id="brandCurrent">01</b> / <span id="brandTotal">08</span></span>
-            <button class="brand-deck-arrow brand-deck-next" type="button" aria-label="Next brand">Next</button>
-          </div>
+          <p>From museum floors to private yacht decks.</p>
+          <button class="gig-index-open" id="gigArchiveOpen" type="button" aria-haspopup="dialog" aria-controls="gigArchive">View full gig list</button>
         </div>
       </div>
 
@@ -295,7 +315,7 @@
 
       <div class="brand-deck" id="brandDeck" role="region" aria-roledescription="carousel" aria-label="Selected client brands" tabindex="0">
         <div class="brand-deck-track">
-          <a class="brand-slide is-active" data-color="#f04b3a" style="--brand-accent:#f04b3a" href="https://www.asahisuperdry.com/" target="_blank" rel="noopener noreferrer" aria-label="Asahi After 5 at The Private Museum">
+          <a class="brand-slide brand-slide-asahi is-active" href="https://www.asahisuperdry.com/" target="_blank" rel="noopener noreferrer" aria-label="Asahi After 5 at The Private Museum">
             <div class="brand-slide-copy"><span>Brand activation</span><strong>Asahi After 5</strong><small>The Private Museum</small></div>
             <div class="brand-slide-mark brand-mark-asahi"><img src="assets/brand-logos/asahi-super-dry.png" alt="Asahi Super Dry" /></div>
           </a>
@@ -340,11 +360,9 @@
         <button type="button" role="tab" aria-selected="false" data-brand-slide="6">Yacht Luxe</button>
         <button type="button" role="tab" aria-selected="false" data-brand-slide="7">People's Association</button>
       </div>
-      <div class="gig-index-entry">
-        <button class="gig-index-open" id="gigArchiveOpen" type="button" aria-haspopup="dialog" aria-controls="gigArchive">
-          <span>View full gig list</span><i aria-hidden="true"></i>
-        </button>
-        <p>Yachts, brands, festivals, nightlife, and hosted events.</p>
+      <div class="brand-deck-controls" aria-label="Brand showcase controls">
+        <button class="brand-deck-arrow brand-deck-prev" type="button" aria-label="Previous brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button class="brand-deck-arrow brand-deck-next" type="button" aria-label="Next brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
       </div>
       </div>
     </div>
@@ -421,7 +439,6 @@
        ============================================================ -->
   <section id="gallery">
     <div class="container">
-      <span class="section-label">04 / Moments</span>
       <h2 class="section-heading">Inside the moment.</h2>
     </div>
 
@@ -442,7 +459,6 @@
        ============================================================ -->
   <section id="clips">
     <div class="container">
-      <span class="section-label">05 / Motion</span>
       <h2 class="section-heading">See the room move.</h2>
     </div>
 
@@ -466,7 +482,6 @@
   <section id="booking">
     <div class="container booking-wrap">
       <div class="booking-left">
-        <span class="section-label">06 / Start a booking</span>
         <h2>Bring the<br>energy.</h2>
         <p>Tell me what you are planning. I will shape the music, hosting, and flow around your crowd, your venue, and the night you want to create.</p>
         <div class="booking-contact-items">
@@ -553,7 +568,9 @@
     </div>
   </footer>
 
-  <script src="depth-intro.js?v=16"></script>
-  <script src="script.js?v=13"></script>
+  <script src="depth-intro.js?v=17"></script>
+  <script src="script.js?v=17"></script>
+  <script src="aquarium.js?v=3"></script>
+  <script src="ice-fishing.js?v=3"></script>
 </body>
 </html>
