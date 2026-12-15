@@ -90,11 +90,34 @@
   color: #bfcdef;
   text-align: center;
 }
-@media (max-width: 350px) {
-  #introSoundGate .intro-sound-actions button {font-size: .79rem;padding-inline: 6px}
+@media (max-width: 720px) {
+  #introSoundGate {
+    height: auto;
+    place-items: safe center;
+    overscroll-behavior: contain;
+    padding: max(18px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right))
+      max(18px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  }
+  #introSoundGate .intro-sound-inner {min-width: 0}
+  #introSoundGate #introSoundTitle {font-size: clamp(2.55rem, 11.8vw, 4.7rem)}
+  #introSoundDescription {margin-top: 12px;line-height: 1.4}
+  #introSoundGate .entrance-copy img {margin-bottom: clamp(12px, 3svh, 24px)}
+  #introSoundGate .intro-sound-actions {max-width: 320px;margin-top: clamp(16px, 3.6svh, 26px)}
+  #introSoundGate .entrance-tools {gap: 0 8px}
+  #introSoundGate .entrance-tools button {min-height: 44px}
+  #introSoundGate .aquarium-hint {min-height: 2.8em}
+}
+@media (max-width: 375px) and (min-height: 480px) {
+  #introSoundGate .intro-sound-actions {grid-template-columns: minmax(0, 1fr);max-width: 270px;gap: 8px}
 }
 @media (max-height: 500px) and (min-width: 500px) {
   #introSoundGate .entrance-copy img {margin-bottom: 12px}
   #introSoundGate #introSoundTitle {font-size: 3.5rem}
   #introSoundGate .intro-sound-actions {margin-top: 14px}
+}
+@media (max-height: 430px) and (max-width: 950px) and (orientation: landscape) {
+  #introSoundGate #introSoundTitle {font-size: clamp(1.9rem, 10svh, 3rem)}
+  #introSoundGate .entrance-copy img {width: clamp(62px, 22svh, 88px);margin-bottom: 8px}
+  #introSoundGate .intro-sound-actions {margin-top: 12px}
+  #introSoundGate .entrance-tools {margin-top: 2px}
 }

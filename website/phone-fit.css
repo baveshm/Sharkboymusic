@@ -1,0 +1,84 @@
+/* Keep touch layouts within the usable screen, including notched displays. */
+@media (max-width: 720px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  :root {
+    --phone-gutter: clamp(16px, 5vw, 26px);
+    --phone-left: max(var(--phone-gutter), env(safe-area-inset-left));
+    --phone-right: max(var(--phone-gutter), env(safe-area-inset-right));
+  }
+  html { scroll-padding-top: calc(60px + env(safe-area-inset-top)); }
+  .container {
+    width: auto;
+    margin-left: var(--phone-left);
+    margin-right: var(--phone-right);
+  }
+  section { padding-block: clamp(50px, 12vw, 78px); }
+  #navbar, #navbar.scrolled, .depth-active #navbar, .depth-active #navbar.scrolled {
+    height: calc(60px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) var(--phone-right) 0 var(--phone-left);
+  }
+  .nav-toggle { width: 44px; height: 44px; color: inherit; }
+  .nav-toggle span { left: 8px; }
+  .nav-toggle span:first-child { top: 17px; }
+  .nav-toggle span:last-child { top: 26px; }
+  .nav-toggle[aria-expanded="true"] span { top: 22px; }
+  .mobile-menu {
+    min-height: 0;
+    height: 100dvh;
+    align-items: safe center;
+    padding: calc(60px + env(safe-area-inset-top)) var(--phone-right)
+      max(16px, env(safe-area-inset-bottom)) var(--phone-left);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mobile-menu ul { min-width: 0; }
+  .mobile-menu a, .mobile-menu [data-replay-experience] {
+    margin-inline: auto;
+    font-size: clamp(1.9rem, min(8.2vw, 6.6dvh), 3.25rem);
+  }
+  .integrated-hero-copy, .integrated-story, .integrated-final {
+    left: var(--phone-left);
+    right: var(--phone-right);
+    top: 48%;
+    width: auto;
+    max-width: none;
+    transform: translateY(-50%);
+  }
+  .integrated-hero-copy h1, .integrated-final h2 {
+    font-size: clamp(2.45rem, min(12vw, 12svh), 4.75rem);
+    line-height: .94;
+    letter-spacing: -.07em;
+    text-wrap: balance;
+  }
+  .integrated-hero-copy > p { margin-bottom: clamp(12px, 3svh, 22px); }
+  .integrated-hero-copy small { margin-top: clamp(16px, 4svh, 28px); max-width: 100%; }
+  .integrated-story p { font-size: clamp(2rem, min(9.5vw, 11svh), 4rem); }
+  .integrated-final > span { margin-bottom: 16px; }
+  .integrated-final a { margin-top: clamp(16px, 4svh, 28px); }
+  .integrated-scroll-guide { left: var(--phone-left); }
+  .about-grid, .booking-wrap { gap: clamp(30px, 8vw, 52px); }
+  #gallery, #clips { padding-bottom: 62px; }
+  .carousel-wrap { margin-top: 32px; }
+  .carousel-track { padding-inline: var(--phone-left) var(--phone-right); }
+  .carousel-arrow { min-width: 58px; min-height: 44px; }
+  .carousel-arrow.left { left: var(--phone-left); }
+  .carousel-arrow.right { left: calc(var(--phone-left) + 68px); }
+  .carousel-dots {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 10px;
+    padding-inline: var(--phone-left) var(--phone-right);
+  }
+  .carousel-dots .dot.active { width: 24px; }
+  .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .form-group, .form-group > * { min-width: 0; }
+  .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .footer-logo { margin-bottom: 0; font-size: clamp(2.5rem, 12vw, 4.5rem); }
+  .footer-links { grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); }
+  .footer-socials { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .footer-copy { margin-top: 8px; }
+}
+
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .integrated-hero-copy { top: 26%; }
+}
