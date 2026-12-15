@@ -1,0 +1,100 @@
+/* Keep the aquarium as the entrance, with a quieter type and control system. */
+#introSoundGate {
+  isolation: isolate;
+  min-height: 0;
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  overflow: auto;
+}
+#introSoundGate .intro-sound-inner {
+  width: min(100%, 540px);
+  text-align: center;
+  text-shadow: 0 2px 24px #030a20;
+}
+#introSoundGate .entrance-copy img {
+  display: block;
+  width: clamp(88px, 16vw, 124px);
+  height: auto;
+  margin: 0 auto clamp(20px, 4vh, 34px);
+}
+#introSoundGate #introSoundTitle {
+  margin: 0;
+  color: #edf3ff;
+  font: 750 clamp(3rem, 10vw, 6.2rem)/.91 Inter, system-ui, sans-serif;
+  letter-spacing: -.07em;
+}
+#introSoundDescription {
+  margin-top: 16px;
+  color: #ccd8f0;
+  font-size: .95rem;
+}
+#introSoundGate .intro-sound-actions {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  width: min(100%, 330px);
+  max-width: none;
+  margin: clamp(22px, 4vh, 34px) auto 0;
+}
+#introSoundGate .intro-sound-actions button {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid #c9deff !important;
+  border-radius: 999px;
+  background: #bed5ff;
+  color: #071832;
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+#introSoundGate .intro-sound-actions .intro-enter-silent {
+  border-color: #96b5ed73 !important;
+  background: #081630ba;
+  color: #edf3ff;
+}
+#introSoundGate .intro-sound-actions button:focus-visible {background: #dbe8ff}
+#introSoundGate .intro-sound-actions .intro-enter-silent:focus-visible {background: #193459}
+#introSoundGate button:focus-visible {outline: 2px solid #fff;outline-offset: 3px}
+@media (hover:hover) and (pointer:fine) {
+  #introSoundGate .intro-sound-actions button:hover {background: #dbe8ff}
+  #introSoundGate .intro-sound-actions .intro-enter-silent:hover {background: #193459;border-color: #b0c7f2 !important}
+  #introSoundGate .entrance-tools button:hover {color: #fff;text-decoration: underline}
+}
+@media (prefers-reduced-motion: reduce) {
+  #introSoundGate .intro-sound-actions button {transition: none}
+}
+.entrance-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 16px;
+  margin-top: 8px;
+}
+#introSoundGate .entrance-tools button {
+  margin: 0;
+  padding: 0 4px;
+  color: #e1e8ff;
+  text-decoration: none;
+}
+#introSoundGate .aquarium-hint {
+  display: block;
+  max-width: 34ch;
+  margin: 0 auto;
+  min-height: 2.7em;
+  color: #bfcdef;
+  text-align: center;
+}
+@media (max-width: 350px) {
+  #introSoundGate .intro-sound-actions button {font-size: .79rem;padding-inline: 6px}
+}
+@media (max-height: 500px) and (min-width: 500px) {
+  #introSoundGate .entrance-copy img {margin-bottom: 12px}
+  #introSoundGate #introSoundTitle {font-size: 3.5rem}
+  #introSoundGate .intro-sound-actions {margin-top: 14px}
+}

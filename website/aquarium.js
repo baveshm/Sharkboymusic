@@ -7,8 +7,12 @@
   const coarse=matchMedia('(pointer: coarse)');
   const clamp=(v,n)=>Math.min(n,Math.max(-n,v));
   const surface=Array.from({length:62},()=>({y:0,v:0}));
-  const fish=Array.from({length:13},(_,i)=>({x:(i*37%101)/101,y:.27+(i*19%57)/100,vx:0,vy:0,dir:i%2?1:-1,phase:i*1.37,z:.35+(i*11%63)/100}));
-  const bubbles=Array.from({length:33},(_,i)=>({x:(i*17%101)/101,y:(i*23%97)/97,vx:0,vy:0,r:1+i%5}));
+  const minnow=new Path2D('M-.38 0 Q-.48 -.035 -.63 -.17 Q-.61 -.06 -.55 0 Q-.61 .06 -.63 .17 Q-.48 .035 -.38 0 C-.16 -.16 .29 -.16 .53 -.02 Q.59 .015 .52 .05 C.24 .16 -.16 .13 -.38 0Z');
+  const shark=new Path2D('M-.4 0 Q-.54 -.1 -.66 -.31 Q-.68 -.11 -.58 .01 Q-.65 .11 -.63 .23 Q-.49 .1 -.39 .055 Q-.22 .11 -.03 .1 Q-.075 .17 -.11 .23 Q.04 .21 .15 .095 Q.4 .085 .56 .015 Q.58 -.005 .54 -.028 Q.38 -.12 .11 -.125 Q.06 -.21 .105 -.29 Q-.034 -.26 -.13 -.125 Q-.29 -.1 -.4 0Z');
+  const fish=Array.from({length:9},(_,i)=>({x:(12+i*37%87)/100,y:.32+(i*19%55)/100,vx:0,vy:0,dir:i%2?1:-1,phase:i*1.37,z:.4+(i*11%55)/100,large:i%4===0}));
+  const bubbles=Array.from({length:15},(_,i)=>({x:(i*17%101)/101,y:(i*23%97)/97,vx:0,vy:0,r:1+i%4*.45}));
+  const skin=ctx.createLinearGradient(0,-.27,0,.22);
+  skin.addColorStop(0,'#75b4e6');skin.addColorStop(.46,'#4383bb');skin.addColorStop(1,'#133865');
   let w=1,h=1,dpr=1,frame=0,last=0,time=0,tiltX=0,tiltY=0,driftX=0,driftY=0;
   let windowX=window.screenX,windowY=window.screenY,windowDriftX=0,windowDriftY=0;
   let pending=false,motion=false,seen=false,firstBeta=null,lastShake=-Infinity,drag=null,lastPointer=null;
@@ -127,27 +131,26 @@
     path.lineTo(w,h);path.lineTo(0,h);path.closePath();
     const water=ctx.createLinearGradient(w*.18,base,w*.63,h);water.addColorStop(0,'#104b96');water.addColorStop(.24,'#0a2a65');water.addColorStop(.65,'#071634');water.addColorStop(1,'#020713');
     ctx.fillStyle=water;ctx.fill(path);ctx.save();ctx.clip(path);
-    for(let i=0;i<4;i++){
-      const offset=driftX*w*.12+Math.sin(time*.47+i)*w*.028;
-      const x=w*(-.24+i*.38)+offset, end=w*(.12+i*.38)+offset;
-      const shine=ctx.createLinearGradient(x,base,end,h*.96);
-      shine.addColorStop(0,'#479aff00');shine.addColorStop(.2,'#418bff16');shine.addColorStop(.45,'#7ed3ff21');shine.addColorStop(.68,'#2369e220');shine.addColorStop(1,'#215dff00');
-      ctx.beginPath();ctx.moveTo(x,h*.03);ctx.bezierCurveTo(x+w*.56,h*.32,x-w*.13,h*.63,end,h*1.04);
-      ctx.bezierCurveTo(x-w*.25,h*.68,x+w*.43,h*.36,x-w*.12,h*.04);ctx.closePath();ctx.fillStyle=shine;ctx.fill();
+    for(let i=0;i<2;i++){
+      ctx.save();
+      ctx.translate(w*(.26+i*.52+driftX*.07+Math.sin(time*.16+i*2)*.045),base+h*(.04+i*.16));
+      ctx.scale(w*.48,h*.52);
+      const glow=ctx.createRadialGradient(0,0,0,0,0,1);
+      glow.addColorStop(0,i?'#4c94ff32':'#63caff39');glow.addColorStop(.48,'#398af31c');glow.addColorStop(1,'#398af300');
+      ctx.fillStyle=glow;ctx.fillRect(-1,-1,2,2);ctx.restore();
     }
-    for(const b of bubbles){ctx.beginPath();ctx.arc(b.x*w,b.y*h,b.r,0,Math.PI*2);ctx.strokeStyle='#b3efff58';ctx.lineWidth=1;ctx.stroke();}
+    ctx.beginPath();for(const b of bubbles){const x=b.x*w,y=b.y*h;ctx.moveTo(x+b.r,y);ctx.arc(x,y,b.r,0,Math.PI*2);}
+    ctx.fillStyle='#b3efff32';ctx.fill();
     for(const f of fish){
-      const size=(Math.min(w,h)*.105+20)*f.z;
-      ctx.save();ctx.translate(f.x*w,f.y*h);ctx.scale(f.dir*size,size);ctx.globalAlpha=.26+f.z*.56;
-      const skin=ctx.createLinearGradient(0,-.24,0,.19);skin.addColorStop(0,'#91d3ff');skin.addColorStop(.21,'#377bc1');skin.addColorStop(.55,'#123c74');skin.addColorStop(.89,'#2c78aa');skin.addColorStop(1,'#0a2448');ctx.fillStyle=skin;
-      const tail=Math.sin(f.phase+time*5)*.045;
-      ctx.beginPath();ctx.moveTo(-.34,-.013);ctx.bezierCurveTo(-.19,-.12,-.02,-.19,.12,-.15);ctx.quadraticCurveTo(.36,-.13,.5,-.015);ctx.bezierCurveTo(.35,.095,.01,.16,-.34,.04);ctx.quadraticCurveTo(-.5,.06,-.65,.21+tail);ctx.quadraticCurveTo(-.57,0,-.65,-.19+tail);ctx.quadraticCurveTo(-.49,-.085,-.34,-.013);ctx.fill();
-      ctx.beginPath();ctx.moveTo(-.25,-.036);ctx.quadraticCurveTo(.06,-.16,.41,-.04);ctx.lineWidth=.008;ctx.strokeStyle='#9ed8ff7a';ctx.stroke();
-      ctx.beginPath();ctx.arc(.34,-.035,.016,0,Math.PI*2);ctx.fillStyle='#071323';ctx.fill();ctx.restore();
+      const size=(Math.min(w,h)*.095+24)*f.z*(f.large?1.34:.88);
+      ctx.save();ctx.translate(f.x*w,f.y*h);ctx.rotate(clamp(f.vy*1.4,.12)*f.dir);
+      const glide=1+Math.sin(time*2.1+f.phase)*.035;
+      ctx.scale(f.dir*size*glide,size);ctx.globalAlpha=.19+f.z*.63;
+      ctx.fillStyle=skin;ctx.fill(f.large?shark:minnow);ctx.restore();
     }
     ctx.restore();
     const edge=ctx.createLinearGradient(0,0,w,0);edge.addColorStop(0,'#235f9d44');edge.addColorStop(.29,'#70caff8f');edge.addColorStop(.57,'#b2e5ffc4');edge.addColorStop(.73,'#6f9dff78');edge.addColorStop(1,'#3667a043');
-    for(const [dy,width,alpha] of [[4,13,.16],[2,5,.35],[0,1.5,1]]){ctx.beginPath();surface.forEach((_,i)=>ctx.lineTo(i/(surface.length-1)*w,level(i)+dy));ctx.globalAlpha=alpha;ctx.strokeStyle=edge;ctx.lineWidth=width;ctx.stroke();}ctx.globalAlpha=1;
+    for(const [dy,width,alpha] of [[1.5,5,.19],[0,1.3,.74]]){ctx.beginPath();surface.forEach((_,i)=>ctx.lineTo(i/(surface.length-1)*w,level(i)+dy));ctx.globalAlpha=alpha;ctx.strokeStyle=edge;ctx.lineWidth=width;ctx.stroke();}ctx.globalAlpha=1;
     const shade=ctx.createRadialGradient(w*.5,h*.5,0,w*.5,h*.5,Math.max(w,h)*.63);shade.addColorStop(0,'#020b24a6');shade.addColorStop(1,'#02132621');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);ctx.restore();
   }
   function tick(now){
@@ -165,12 +168,12 @@
     driftY+=(clamp(tiltY+windowDriftY,1)-driftY)*Math.min(1,dt*6);
     for(let i=0;i<surface.length;i++){
       const p=surface[i];const neighbors=(surface[i-1]?.y??p.y)+(surface[i+1]?.y??p.y)-2*p.y;
-      p.v+=(neighbors*400-p.y*28+Math.sin(time*1.4+i*.38)*17)*dt;p.v*=Math.exp(-2.9*dt);
+      p.v+=(neighbors*400-p.y*28+Math.sin(time*.85+i*.22)*10)*dt;p.v*=Math.exp(-2.9*dt);
     }
     for(const p of surface)p.y=clamp(p.y+p.v*dt,h*.14);
     const dragFactor=Math.exp(-1.9*dt);
     for(const f of fish){
-      f.vx=(f.vx+(driftX*.14+f.dir*.045)*dt)*dragFactor;f.vy=(f.vy+(driftY*.18+Math.sin(time+f.phase)*.02)*dt)*dragFactor;
+      f.vx=(f.vx+(driftX*.14+f.dir*(.022+f.z*.027))*dt)*dragFactor;f.vy=(f.vy+(driftY*.18+Math.sin(time*.7+f.phase)*.016)*dt)*dragFactor;
       f.x+=f.vx*dt;f.y+=f.vy*dt;
       if(f.x<-.08||f.x>1.08){f.x=f.x<0?-.08:1.08;f.vx*=-.45;f.dir=f.x<0?1:-1;}
       if(f.y<.27||f.y>.97){f.y=Math.max(.27,Math.min(.97,f.y));f.vy*=-.52;}

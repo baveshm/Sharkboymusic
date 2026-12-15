@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="style.css?v=brand-mobile-1" />
   <link rel="stylesheet" href="depth-intro.css?v=16" />
   <link rel="stylesheet" href="ice-fishing.css?v=4" />
+  <link rel="stylesheet" href="entrance.css?v=ocean-polish-2" />
 </head>
 <body class="intro-locked depth-active">
 
@@ -48,19 +49,21 @@
   </script>
 
   <div class="intro-sound-gate" id="introSoundGate" role="dialog" aria-labelledby="introSoundTitle" aria-describedby="introSoundDescription">
-    <div class="intro-sound-glow" aria-hidden="true"></div>
     <canvas id="introAquarium" class="intro-aquarium" aria-hidden="true"></canvas>
     <div class="intro-sound-inner">
-      <img src="assets/static/sharkboy-logo.png?v=3" alt="" aria-hidden="true" />
-      <span>The Sharkboy Experience</span>
-      <h2 id="introSoundTitle">Step into<br>the room.</h2>
-      <p id="introSoundDescription">A short immersive cut from a live Sharkboy set.</p>
-      <div class="intro-sound-actions">
-        <button type="button" class="intro-enter-sound" id="introEnterSound">Enter with sound</button>
-        <button type="button" class="intro-enter-silent" id="introEnterSilent">Enter without sound</button>
+      <div class="entrance-copy">
+        <img src="assets/static/sharkboy-logo.png?v=3" alt="" aria-hidden="true" />
+        <h2 id="introSoundTitle">Step into<br>the room.</h2>
+        <p id="introSoundDescription">A taste of a live Sharkboy set.</p>
+        <div class="intro-sound-actions">
+          <button type="button" class="intro-enter-sound" id="introEnterSound">Enter with sound</button>
+          <button type="button" class="intro-enter-silent" id="introEnterSilent">Enter muted</button>
+        </div>
       </div>
-      <button type="button" class="fish-launch" id="fishLaunch">Play Ice Fishing</button>
-      <button type="button" class="fish-launch aquarium-enable" id="aquariumEnable" aria-pressed="false" hidden>Enable phone motion</button>
+      <div class="entrance-tools">
+        <button type="button" class="fish-launch" id="fishLaunch">Play Ice Fishing</button>
+        <button type="button" class="fish-launch aquarium-enable" id="aquariumEnable" aria-pressed="false" hidden>Enable phone motion</button>
+      </div>
       <p class="aquarium-hint" id="aquariumHint" role="status">Drag the water to stir it.</p>
     </div>
   </div>
@@ -571,7 +574,7 @@
 
   <script src="depth-intro.js?v=17"></script>
   <script src="script.js?v=brand-mobile-1"></script>
-  <script src="aquarium.js?v=phone-motion-1"></script>
+  <script src="aquarium.js?v=ocean-polish-2"></script>
   <script src="ice-fishing.js?v=4"></script>
 </body>
 </html>
