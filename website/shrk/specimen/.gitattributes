@@ -1,0 +1,2 @@
+# Optimized, sub-300 KB web animation is intentionally stored in ordinary Git.
+specimen.mp4 -filter -diff -merge -text
