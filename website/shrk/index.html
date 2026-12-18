@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fe">
+<meta name="description" content="SHRK is Sharkboy’s Singapore events studio for company dinners, DJ-led yacht sessions and brand collaborations.">
+<link rel="canonical" href="https://sharkboymusic.com/shrk/">
+<meta property="og:title" content="SHRK — Events by Sharkboy">
+<meta property="og:description" content="Company dinners, music on the water and brand collaborations in Singapore.">
+<title>SHRK — Events by Sharkboy</title>
+<style>
+:root{--paper:#f7f8fe;--white:#fff;--ink:#080d27;--blue:#132de2;--dark:#0b1756;--quiet:#494f69;--line:#d6dbef;--curve:cubic-bezier(.2,.72,.2,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}img,svg{display:block;max-width:100%}button,input,select,textarea{font:inherit}button{cursor:pointer}h1,h2,h3,p,figure{margin:0}h1,h2,h3{letter-spacing:-.068em}p{line-height:1.55}::selection{color:white;background:var(--blue)}:focus-visible{outline:3px solid #1d36f3;outline-offset:5px}[id]{scroll-margin-top:24px}
+.wrap{width:min(1360px,calc(100% - 112px));margin-inline:auto}.skip{position:absolute;left:12px;top:-90px;z-index:5;padding:12px;background:white}.skip:focus{top:12px}.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}.wordmark{font-weight:900;letter-spacing:-.11em;font-size:35px;text-decoration:none;line-height:.9}.nav{display:flex;align-items:center;gap:28px}.nav a,.return{font-size:13px;font-weight:650;text-decoration:none}.nav a:hover,.return:hover{text-decoration:underline;text-underline-offset:5px}.nav .navcta{padding:11px 18px;border:1px solid var(--ink);border-radius:99px}.nav .navcta:hover{background:var(--ink);color:#fff;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:clamp(32px,6vw,96px);padding-block:clamp(42px,7vw,102px)}.hero h1{font-size:clamp(50px,6.55vw,102px);font-weight:770;line-height:.86}.hero h1 span{display:block}.hero .intro{font-size:clamp(16px,1.55vw,22px);max-width:34ch;margin:28px 0;color:var(--quiet)}.actions{display:flex;gap:17px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:12px;border:none;border-radius:999px;padding:0 22px;background:var(--blue);color:#fff;font-weight:720;font-size:14px;text-decoration:none;transition:background .2s}.btn:hover{background:#081da9}.minor{font-size:14px;font-weight:720;text-underline-offset:5px}.minor:hover{color:var(--blue)}
+.spec{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:1.08;border:1px solid #cdd5fb;background:#eef1ff;display:grid;place-items:center;perspective:850px}.spec:before,.spec:after{content:"";pointer-events:none;position:absolute;inset:12px;border:1px solid #99a5df50;z-index:-1}.spec:after{inset:0;border:none;background:repeating-linear-gradient(0deg,transparent 0 39px,#142cce08 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#142cce08 39px 40px)}.spec-art{position:absolute;width:105%;height:100%;transition:transform .65s var(--curve);transform-origin:50% 60%;filter:drop-shadow(0 13px 15px #0c23b12a)}.spec:hover .spec-art{transform:rotateX(4deg) rotateY(-9deg) scale(1.025)}.spec small,.spec figcaption{position:absolute;font-size:clamp(9px,1vw,12px);font-weight:650;letter-spacing:.025em;color:#293a8b}.spec small{top:22px;left:23px}.spec figcaption{bottom:21px;right:24px}.spec-tag{position:absolute;left:23px;bottom:18px;font-size:clamp(18px,3vw,41px);font-weight:870;letter-spacing:-.10em;color:#162fcf}
+.offer{border-block:1px solid var(--line);background:var(--white)}.offering{display:grid;grid-template-columns:repeat(3,1fr)}.offer-card{min-width:0;padding:32px 27px 36px 0;display:flex;flex-direction:column;align-items:flex-start}.offer-card+.offer-card{border-left:1px solid var(--line);padding-left:28px}.offer-card h2{font-size:clamp(28px,3.2vw,50px);line-height:1}.offer-card p{color:var(--quiet);margin:15px 0 18px;max-width:40ch}.offer-card .minor{margin-top:auto}.offer-card svg{margin-bottom:24px;color:var(--blue);width:38px;height:38px}
+.work{display:grid;grid-template-columns:1.22fr .78fr;min-height:420px;margin-block:clamp(54px,8vw,110px);background:var(--dark);color:white}.work-photo{position:relative;min-height:400px;overflow:hidden;background:#080f3a}.work-photo img{height:100%;width:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 42%}.work-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#0c1b6020,transparent 70%);pointer-events:none}.work-copy{padding:clamp(30px,5vw,74px);align-self:center}.work-copy h2{font-size:clamp(38px,5vw,78px);line-height:.94;margin:12px 0 21px}.work-copy p{color:#dbe1ff;margin-bottom:20px}.work-copy .caption{font-size:13px;font-weight:650;margin:0;color:#c5d0ff}.work-copy .minor:hover{color:#c5d0ff}.work-copy a:focus-visible{outline-color:white}
+.contact{background:#e8edff;border-top:1px solid #cbd5ff}.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,8vw,130px);padding-block:clamp(52px,8vw,104px)}.contact h2{font-size:clamp(42px,6.2vw,88px);line-height:.92;margin-bottom:18px}.contact p{max-width:34ch;color:var(--quiet)}.contact .address{display:inline-block;margin-top:18px;font-weight:650;overflow-wrap:anywhere;text-underline-offset:4px}.brief{display:grid;grid-template-columns:1fr 1fr;gap:15px}.wide{grid-column:1/-1}.brief label{display:grid;gap:7px;font-size:13px;font-weight:690;min-width:0}.brief input,.brief select,.brief textarea{width:100%;min-width:0;border:1px solid #adb9e1;border-radius:7px;background:white;color:var(--ink);min-height:46px;padding:10px 12px;font-weight:450}.brief textarea{resize:vertical;min-height:92px}.brief button{justify-self:start}.brief .fine{font-size:12px;max-width:none}.foot{display:flex;padding-block:25px;gap:20px;justify-content:space-between;align-items:center}.foot p{font-size:13px;color:var(--quiet)}.foot .wordmark{font-size:27px;margin-right:12px}
+@media(max-width:930px){.wrap{width:calc(100% - 60px)}.hero h1{font-size:clamp(48px,7.3vw,83px)}.nav{gap:18px}.work-photo{min-height:365px}}
+@media(max-width:650px){.wrap{width:calc(100% - 36px)}.top .wrap{min-height:60px;gap:12px}.wordmark{font-size:30px}.nav{gap:12px}.nav a{font-size:12px}.nav .navcta{padding:9px 12px}.nav .return{display:none}.hero{grid-template-columns:1fr;gap:30px;padding-block:36px 43px}.hero h1{font-size:clamp(49px,12.2vw,79px)}.hero .intro{margin:20px 0}.spec{aspect-ratio:1.2}.offering{grid-template-columns:1fr}.offer-card,.offer-card+.offer-card{padding:23px 0;border-left:none}.offer-card+.offer-card{border-top:1px solid var(--line)}.offer-card svg{margin-bottom:12px;width:35px;height:35px}.offer-card p{margin-block:10px 14px}.work{grid-template-columns:1fr;margin-block:47px}.work-photo{min-height:0;aspect-ratio:1.38}.work-copy{padding:30px 23px 37px}.contact-inner{grid-template-columns:1fr}.foot .wordmark{display:none}.brief{gap:12px}}
+@media(max-width:365px){.nav a:first-child{display:none}.brief{grid-template-columns:1fr}.hero h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.spec:hover .spec-art{transform:none}}
+</style>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="wordmark" href="#top" aria-label="SHRK studio home">SHRK</a>
+<nav class="nav" aria-label="Main navigation"><a href="#experiences">Experiences</a><a href="#work">Selected work</a><a class="return" href="/">Sharkboy Music</a><a class="navcta" href="#enquire">Enquire</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="headline">
+<div><h1 id="headline"><span>Good nights.</span><span>Good company.</span></h1>
+<p class="intro">SHRK is Sharkboy’s events studio in Singapore. We plan and host company dinners, DJ-led sessions on the water and brand collaborations.</p>
+<div class="actions"><a class="btn pick" href="#enquire" data-topic="Dinner &amp; Dance">Plan an event</a><a class="minor" href="#experiences">Explore experiences</a></div></div>
+<figure class="spec" aria-label="A cobalt shark fin over layered SHRK lettering">
+<small>Singapore events studio</small>
+<svg class="spec-art" viewBox="0 0 620 560" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="blue" x1="0" y1="1" x2=".82" y2=".05" gradientUnits="objectBoundingBox"><stop stop-color="#071684"/><stop offset=".52" stop-color="#112bd2"/><stop offset="1" stop-color="#496aff"/></linearGradient><linearGradient id="edge" x2="1" y2="1"><stop stop-color="#a8bfef"/><stop offset="1" stop-color="#162cc2"/></linearGradient><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0v7" stroke="#b0c3ff" stroke-width=".7" opacity=".45"/></pattern><clipPath id="cut"><path d="M106 374c40-8 64-17 86-37 56-51 70-133 121-206 34-49 78-85 136-107-34 49-50 91-46 135 6 70 44 140 84 183l37 34c-155 20-279 18-418-2Z"/></clipPath></defs>
+<text x="309" y="339" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="178" font-weight="900" letter-spacing="-13" fill="#0e1b8d" opacity=".84">SHRK</text>
+<g clip-path="url(#cut)"><rect width="620" height="560" fill="url(#blue)"/><rect width="620" height="560" fill="url(#hatch)"/><path d="M117 365c164-45 160-271 319-334-88 103-71 189-8 317-80-12-172-2-311 17Z" fill="#86a0ff" opacity=".19"/><path d="M110 362c100-27 115-122 148-167 35-54 79-91 142-136" fill="none" stroke="#dae2ff" stroke-width="1.3" opacity=".77"/></g>
+<path d="M106 374c40-8 64-17 86-37 56-51 70-133 121-206 34-49 78-85 136-107-34 49-50 91-46 135 6 70 44 140 84 183l37 34c-155 20-279 18-418-2Z" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+<g stroke="#405cf4" fill="none"><path d="M41 388c127 19 345 26 542-3" opacity=".59"/><path d="M70 403c146 14 277 19 442 0" opacity=".31"/><path d="M112 416c102 11 238 12 365 3" opacity=".17"/></g>
+</svg>
+<span class="spec-tag" aria-hidden="true">SHRK</span><figcaption>Fin study / 001</figcaption>
+</figure></section>
+<div class="offer" id="experiences"><div class="wrap offering">
+<article class="offer-card"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 29c5-1 9-3 13-9 4-6 6-12 14-15-4 8-4 12 4 24M3 34c10 2 24 2 34-1"/></svg><h2>Sessions</h2><p>Private DJ-led sets and yacht gatherings. Music on the water, with a guest list and a pace that fit the occasion.</p><a class="minor" href="https://www.instagram.com/shrk.sessions/">Explore @shrk.sessions</a></article>
+<article class="offer-card"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 35h32M8 35V11h24v24M8 11c8 0 12 7 12 13 0-6 4-13 12-13M14 30h12"/><path d="M20 4v3"/></svg><h2>Dinner &amp; Dance</h2><p>Venue coordination, run of show, MC and DJ. Book hosting and music, or get help planning the evening from start to finish.</p><a class="minor pick" href="#enquire" data-topic="Dinner &amp; Dance">Plan your company night</a></article>
+<article class="offer-card"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="15" cy="20" r="11"/><circle cx="25" cy="20" r="11"/><path d="M20 30V10"/></svg><h2>Partnerships</h2><p>Product launches, brand activations and co-hosted events. We shape the format around the people you want in the room.</p><a class="minor pick" href="#enquire" data-topic="Brand partnership">Pitch a collaboration</a></article>
+</div></div>
+<section class="wrap work" id="work" aria-labelledby="work-title">
+<figure class="work-photo"><img src="../assets/gallery-photos/gallery-asahi-after-5.webp" alt="Performance photography from the Sharkboy Asahi After 5 gallery" width="2200" height="1467" loading="lazy"></figure>
+<div class="work-copy"><p class="caption">From the Sharkboy portfolio</p><h2 id="work-title">Asahi<br>After 5</h2><p>Behind the decks at a brand-led night in Singapore. Sharkboy’s performance work is where SHRK’s approach to music and events starts.</p><a href="/" class="minor">See the Sharkboy portfolio</a></div>
+</section>
+<section id="enquire" class="contact" aria-labelledby="enquire-title"><div class="wrap contact-inner">
+<div><h2 id="enquire-title">Tell us what<br>you’re planning.</h2><p>A date, headcount and rough idea are enough to start.</p><a class="address" href="mailto:sharkboyrecords@gmail.com">sharkboyrecords@gmail.com</a></div>
+<form class="brief" id="brief">
+<label class="wide">I’m planning<select name="topic" id="topic"><option>Dinner &amp; Dance</option><option>Private session or yacht event</option><option>Brand partnership</option><option>Something else</option></select></label>
+<label>Event date<input type="date" name="date"></label><label>Approx. guest count<input type="number" name="guests" min="1" step="1" placeholder="e.g. 80" inputmode="numeric"></label>
+<label class="wide">Anything we should know?<textarea name="notes" rows="3" maxlength="1200" placeholder="Company, venue, or what you want the night to feel like"></textarea></label>
+<button class="btn wide" type="submit">Open email draft</button><p class="wide fine">Opens in your email app. Nothing is sent until you review it.</p>
+<noscript><p class="wide fine">Use the email link to send us your brief.</p></noscript>
+</form></div></section>
+</main>
+<footer class="wrap foot"><p><a class="wordmark" href="#top">SHRK</a> An events studio by Sharkboy.</p><a class="return" href="/">Back to Sharkboy Music</a></footer>
+<script>
+const form=document.getElementById('brief'), topic=document.getElementById('topic');
+document.querySelectorAll('[data-topic]').forEach(link=>link.addEventListener('click',()=>{topic.value=link.dataset.topic;}));
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const f=new FormData(form);
+  const subject='SHRK event enquiry: '+f.get('topic');
+  const body=['Hi SHRK,','','I’m planning: '+f.get('topic'),'Event date: '+(f.get('date')||'Flexible / TBC'),'Approx. guest count: '+(f.get('guests')||'TBC'),'',f.get('notes')||'', '', 'Thanks!'].join('\n');
+  window.location.href='mailto:sharkboyrecords@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
