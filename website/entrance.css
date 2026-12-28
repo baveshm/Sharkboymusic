@@ -51,3 +51,5 @@
 @media(max-height:430px) and (orientation:landscape){#introSoundGate .intro-sound-inner{padding-top:12px;padding-bottom:7px}#introSoundGate .spotlight-head img{width:60px}#introSoundGate .entrance-copy{padding:12px 0 5px}#introSoundGate #introSoundTitle{font-size:clamp(44px,11svh,72px);margin-bottom:12px}#introSoundGate #introSoundDescription{margin-bottom:13px;font-size:14px}#introSoundGate .entrance-tools{min-height:0}#introSoundGate .entrance-tools button{min-height:36px}}
 @media(prefers-reduced-motion:reduce){#introSoundGate *,#introSoundGate *:before,#introSoundGate *:after{animation:none!important;transition:none!important}#introSoundGate .spotlight-portrait img{transform:none!important}#introSoundGate #introAquarium{display:none}#introSoundGate{transition:none}}
 #introSoundGate .intro-sound-actions button:hover,#introSoundGate .intro-sound-actions button:focus-visible{border:0!important;background:transparent;box-shadow:none;backdrop-filter:none}
+
+@media(max-width:360px){#introSoundGate #introSoundTitle{font-size:clamp(40px,13.5vw,54px)}#introSoundGate .intro-sound-actions{gap:17px}#introSoundGate .spotlight-arrow{width:42px;height:42px}}
