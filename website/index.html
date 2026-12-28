@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="style.css?v=brand-mobile-1" />
   <link rel="stylesheet" href="depth-intro.css?v=16" />
   <link rel="stylesheet" href="ice-fishing.css?v=4" />
-  <link rel="stylesheet" href="entrance.css?v=phone-fit-1" />
+  <link rel="stylesheet" href="entrance.css?v=spotlight-1" />
   <link rel="stylesheet" href="phone-fit.css?v=1" />
 </head>
 <body class="intro-locked depth-active">
@@ -50,22 +50,22 @@
   </script>
 
   <div class="intro-sound-gate" id="introSoundGate" role="dialog" aria-labelledby="introSoundTitle" aria-describedby="introSoundDescription">
+    <div class="spotlight-portrait" aria-hidden="true"><img src="assets/static/spotlight-portrait.webp" alt="" fetchpriority="high" /></div>
+    <div class="spotlight-light" aria-hidden="true"></div>
+    <div class="spotlight-ray" aria-hidden="true"></div>
     <canvas id="introAquarium" class="intro-aquarium" aria-hidden="true"></canvas>
+    <div class="spotlight-flash" aria-hidden="true"></div>
     <div class="intro-sound-inner">
+      <header class="spotlight-head"><img src="assets/static/sharkboy-logo.png?v=3" alt="" aria-hidden="true" /><span class="spotlight-place">Singapore</span></header>
       <div class="entrance-copy">
-        <img src="assets/static/sharkboy-logo.png?v=3" alt="" aria-hidden="true" />
-        <h2 id="introSoundTitle">Step into<br>the room.</h2>
-        <p id="introSoundDescription">A taste of a live Sharkboy set.</p>
+        <h2 id="introSoundTitle">SHARKBOY</h2>
+        <p id="introSoundDescription">DJ, MC and event host.</p>
         <div class="intro-sound-actions">
-          <button type="button" class="intro-enter-sound" id="introEnterSound">Enter with sound</button>
-          <button type="button" class="intro-enter-silent" id="introEnterSilent">Enter muted</button>
+          <button type="button" class="intro-enter-sound" id="introEnterSound"><span class="spotlight-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span><span>Enter</span></button>
+          <button type="button" class="intro-enter-silent" id="introEnterSilent" aria-pressed="false" aria-label="Sound off. Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9v6h5l5 4V5L8 9H3z"/><path class="spotlight-mute-mark" d="M17 9l5 6m0-6-5 6"/></svg><span id="entranceSoundLabel">Sound off</span></button>
         </div>
       </div>
-      <div class="entrance-tools">
-        <button type="button" class="fish-launch" id="fishLaunch">Play Ice Fishing</button>
-        <button type="button" class="fish-launch aquarium-enable" id="aquariumEnable" aria-pressed="false" hidden>Enable phone motion</button>
-      </div>
-      <p class="aquarium-hint" id="aquariumHint" role="status">Drag the water to stir it.</p>
+      <div class="entrance-tools"><button type="button" class="fish-launch" id="fishLaunch">Ice fishing ↗</button></div>
     </div>
   </div>
 
@@ -573,9 +573,9 @@
     </div>
   </footer>
 
-  <script src="depth-intro.js?v=17"></script>
+  <script src="depth-intro.js?v=18"></script>
   <script src="script.js?v=brand-mobile-1"></script>
-  <script src="aquarium.js?v=ocean-polish-2"></script>
+  <script src="spotlight-entrance.js?v=1"></script>
   <script src="ice-fishing.js?v=4"></script>
 </body>
 </html>

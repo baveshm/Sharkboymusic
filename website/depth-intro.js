@@ -19,6 +19,13 @@
   document.querySelector('.integrated-story > span')?.remove();
 
   let soundEnabled = false;
+  let entranceSoundSelected = false;
+  const entranceSoundLabel = document.getElementById('entranceSoundLabel');
+  function syncEntranceChoice() {
+    enterSilently.setAttribute('aria-pressed', String(entranceSoundSelected));
+    enterSilently.setAttribute('aria-label', entranceSoundSelected ? 'Sound on. Turn sound off' : 'Sound off. Turn sound on');
+    entranceSoundLabel.textContent = entranceSoundSelected ? 'Sound on' : 'Sound off';
+  }
   let fadeRequest = 0;
   let target = 0;
   let progress = 0;
@@ -150,6 +157,8 @@
   }
 
   function replayExperience() {
+    entranceSoundSelected = false;
+    syncEntranceChoice();
     ++fadeRequest;
     soundEnabled = false;
     positionControlsVolume = false;
@@ -170,8 +179,15 @@
     requestAnimationFrame(() => enterWithSound.focus());
   }
 
-  enterWithSound.addEventListener('click', startWithSound);
-  enterSilently.addEventListener('click', startSilently);
+  syncEntranceChoice();
+  enterWithSound.addEventListener('click', () => {
+    if (entranceSoundSelected) startWithSound();
+    else startSilently();
+  });
+  enterSilently.addEventListener('click', () => {
+    entranceSoundSelected = !entranceSoundSelected;
+    syncEntranceChoice();
+  });
   embeddedContinue.addEventListener('click', advanceEmbeddedSequence);
   replayButtons.forEach(button => button.addEventListener('click', replayExperience));
   soundToggle.addEventListener('click', () => {
