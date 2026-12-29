@@ -27,3 +27,8 @@
 .fish-cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;background:radial-gradient(ellipse at center,#071329e0,#08172d4f);text-shadow:0 2px 12px #03091a}
 .fish-cover[hidden]{display:none}.fish-cover p{max-width:330px;color:white;font-size:1rem;line-height:1.45}
 @media(max-height:610px){.intro-sound-inner .fish-launch{margin-top:2px}.intro-sound-inner .aquarium-hint{display:none}}
+
+/* Ensure no closed dialog or backdrop intercepts touch and keyboard input. */
+.fish-game:not([open]){display:none}
+#fishExit{position:relative;z-index:2;touch-action:manipulation;min-height:44px}
+@media(max-width:480px){.fish-game{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.fish-header{gap:8px}.fish-header h2{font-size:clamp(1.5rem,7vw,2rem)}.fish-header p{font-size:.75rem}.fish-footer{align-items:flex-start}.fish-actions{gap:5px}.fish-button{padding-inline:10px}.fish-shell{padding:12px}#fishCanvas{height:clamp(200px,48dvh,420px)}}
