@@ -237,12 +237,22 @@ function closeMobile() {
   video.addEventListener('playing', showVideo);
   video.addEventListener('error', showPoster);
 
+  function playAboutVideo() {
+    if (!document.body.classList.contains('experience-entered')) return;
+    const source = video.querySelector('source[data-src]');
+    if (source && !source.getAttribute('src')) {
+      source.setAttribute('src', source.dataset.src);
+      video.load();
+    }
+    video.play().catch(showPoster);
+  }
+
   if (!video.paused && video.readyState >= 2) showVideo();
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting && document.visibilityState === 'visible') {
-        video.play().catch(showPoster);
+        playAboutVideo();
       } else {
         video.pause();
       }
@@ -253,7 +263,7 @@ function closeMobile() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') video.pause();
     else if (wrap.getBoundingClientRect().bottom > 0 && wrap.getBoundingClientRect().top < window.innerHeight) {
-      video.play().catch(showPoster);
+      playAboutVideo();
     }
   });
 
@@ -565,21 +575,12 @@ fetch('assets/manifest.json?v=' + Date.now())
         vid.muted = true;
         vid.loop  = true;
         vid.playsInline = true;
-        vid.preload = index < 2 ? 'metadata' : 'none';
+        vid.preload = 'none';
         vid.poster = videoPosters[index % videoPosters.length];
 
-        if (index < 2) {
-           const p = new Promise(res => {
-             vid.onloadedmetadata = res;
-             vid.onerror = res;
-             vid.src = src;
-           });
-           tasksToWait.push(p);
-        } else {
-           vid.src = src;
-        }
-
         const startPreview = () => {
+          if (!document.body.classList.contains('experience-entered')) return;
+          if (!vid.getAttribute('src')) vid.src = src;
           div.classList.add('is-buffering');
           vid.play()
             .then(() => {
