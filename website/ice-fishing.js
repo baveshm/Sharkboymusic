@@ -79,7 +79,7 @@
     status.textContent=finale?'Fish banked. Hook another one to bait the shark.':'Fish in the bucket. Cast again.';
   }
   function finish(message) {
-    active=false; cover.hidden=false; $('fishSummary').textContent=`${message} Fish caught: ${fish}.${landedShark?' Shark bonus: 100 points.':''}`;
+    active=false; stopFrame(); cover.hidden=false; $('fishSummary').textContent=`${message} Fish caught: ${fish}.${landedShark?' Shark bonus: 100 points.':''}`;
     timer.textContent='Round over';
     start.textContent='Fish again'; status.textContent='Round complete.'; start.focus({preventScroll:true});
   }
@@ -94,7 +94,11 @@
     entities.push({kind,dir,x:dir>0?-58:830,y:kind==='boss'?bossLane:finale?221:lanes[(wave*7+4)%lanes.length],speed:kind==='boss'?62:kind==='yellow'?106+Math.min(fish,35):135});
   }
   function loop(now) {
-    if(!dialog.open)return;
+    frame=0;
+    if(!dialog.open || !active || document.hidden)return;
+    // Keep input responsive: no animation callback while idle and cap the
+    // canvas rendering work at roughly 30fps without changing the timer.
+    if(last && now-last<30){frame=requestAnimationFrame(loop);return;}
     const elapsed=last?Math.max(0,(now-last)/1000):0;
     const dt=Math.min(.035,elapsed); last=now;
     if(active){
@@ -131,10 +135,21 @@
       }
       entities=entities.filter(e=>!e.done&&(e.kind==='boss'||(e.x>=-70&&e.x<=840)));
     }
-    draw();frame=requestAnimationFrame(loop);
+    draw();
+    if(active && dialog.open && !document.hidden) frame=requestAnimationFrame(loop);
   }
-  function resize(){if(!dialog.open)return;const r=canvas.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);if(r.width){canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);draw();}}
-  function reset(){fish=0;bait=3;hooked='';entities=[];active=true;finale=landedShark=false;age=0;last=0;wave=0;spawnIn=.15;depth=desired=221;keys.clear();updateScore();updateTimer();cover.hidden=true;status.textContent='Line in the water.';canvas.focus({preventScroll:true});}
+  function stopFrame(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
+  function startFrame(){if(!frame && active && dialog.open && !document.hidden){last=0;frame=requestAnimationFrame(loop);}}
+  function resize(){
+    if(!dialog.open)return;
+    const r=canvas.getBoundingClientRect();
+    if(!r.width || !r.height)return;
+    const d=Math.min(devicePixelRatio||1,1.25,1000/r.width,640/r.height);
+    const width=Math.round(r.width*d), height=Math.round(r.height*d);
+    if(canvas.width===width && canvas.height===height)return;
+    canvas.width=width;canvas.height=height;draw();
+  }
+  function reset(){stopFrame();fish=0;bait=3;hooked='';entities=[];active=true;finale=landedShark=false;age=0;last=0;wave=0;spawnIn=.15;depth=desired=221;keys.clear();updateScore();updateTimer();cover.hidden=true;status.textContent='Line in the water.';canvas.focus({preventScroll:true});draw();startFrame();}
   let pointer=null;
   function aim(e){const r=canvas.getBoundingClientRect();desired=clamp((e.clientY-r.top)/r.height*440,63,lakeBottom);}
   canvas.addEventListener('pointerdown',e=>{ if(!active)return;pointer=e.pointerId;canvas.setPointerCapture(pointer);aim(e); });
@@ -143,9 +158,24 @@
   canvas.addEventListener('pointercancel',()=>{pointer=null;});
   canvas.addEventListener('keydown',e=>{if(!active)return;if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();keys.add(e.key);}else if(e.code==='Space'){e.preventDefault();bank();}});
   window.addEventListener('keyup',e=>keys.delete(e.key));window.addEventListener('blur',()=>keys.clear());
-  document.addEventListener('visibilitychange',()=>{last=0;keys.clear();});
-  launch.addEventListener('click',()=>{dialog.showModal();active=false;entities=[];depth=desired=180;bait=3;fish=0;hooked='';age=0;finale=landedShark=false;updateScore();updateTimer();cover.hidden=false;start.textContent='Cast your line';$('fishSummary').textContent=instructions;status.textContent='The lake is ready.';last=0;resize();frame=requestAnimationFrame(loop);});
-  start.addEventListener('click',reset);$('fishBank').addEventListener('click',bank);$('fishExit').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{cancelAnimationFrame(frame);active=false;keys.clear();pointer=null;launch.focus({preventScroll:true});});
-  new ResizeObserver(resize).observe(canvas);
+  document.addEventListener('visibilitychange',()=>{keys.clear();if(document.hidden)stopFrame();else startFrame();});
+  function cleanupGame(){
+    stopFrame();active=false;keys.clear();
+    if(pointer!==null && canvas.hasPointerCapture?.(pointer))canvas.releasePointerCapture(pointer);
+    pointer=null;
+  }
+  function closeGame(){
+    cleanupGame();
+    if(dialog.open)dialog.close();
+  }
+  launch.addEventListener('click',()=>{
+    if(dialog.open)return;
+    cleanupGame();dialog.showModal();entities=[];depth=desired=180;bait=3;fish=0;hooked='';age=0;finale=landedShark=false;updateScore();updateTimer();cover.hidden=false;start.textContent='Cast your line';$('fishSummary').textContent=instructions;status.textContent='The lake is ready.';resize();draw();
+  });
+  start.addEventListener('click',reset);$('fishBank').addEventListener('click',bank);
+  $('fishExit').addEventListener('click',closeGame);
+  dialog.addEventListener('cancel',event=>{event.preventDefault();closeGame();});
+  dialog.addEventListener('close',()=>{if(dialog.open)return;cleanupGame();launch.focus({preventScroll:true});});
+  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener('resize',resize,{passive:true});
 })();
