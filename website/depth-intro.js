@@ -121,6 +121,15 @@
     if (!frame) frame = requestAnimationFrame(render);
   }
 
+  // Attach the video only when the visitor enters. The poster is always available.
+  function ensureVideoSource() {
+    const source = video.querySelector('source[data-src]');
+    if (source && !source.getAttribute('src')) {
+      source.setAttribute('src', source.dataset.src);
+      video.load();
+    }
+  }
+
   function recoverMutedPlayback() {
     soundEnabled = false;
     positionControlsVolume = false;
@@ -132,6 +141,8 @@
   }
 
   function startWithSound() {
+    ensureVideoSource();
+    dismissGate();
     soundEnabled = true;
     positionControlsVolume = false;
     video.muted = false;
@@ -142,18 +153,20 @@
         recoverMutedPlayback();
       })
       .finally(syncSoundToggle);
-    dismissGate();
   }
 
   function startSilently(launch = true) {
+    dismissGate(launch !== false);
     soundEnabled = false;
     positionControlsVolume = false;
     video.muted = true;
-    video.play().catch(() => {
-      document.body.classList.add('video-fallback');
-    });
+    if (launch !== false) {
+      ensureVideoSource();
+      video.play().catch(() => {
+        document.body.classList.add('video-fallback');
+      });
+    }
     syncSoundToggle();
-    dismissGate(launch !== false);
   }
 
   function replayExperience() {
@@ -164,7 +177,8 @@
     positionControlsVolume = false;
     video.muted = true;
     video.volume = fullVolume;
-    video.currentTime = 0;
+    video.pause();
+    if (video.readyState > 0) video.currentTime = 0;
     jumpToExperienceStart();
     target = 0;
     progress = 0;
@@ -196,6 +210,7 @@
       positionControlsVolume = false;
       video.muted = false;
       video.volume = 0;
+      ensureVideoSource();
       video.play()
         .then(() => fadeVolume(fullVolume, 900))
         .catch(() => {
@@ -294,12 +309,15 @@
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) video.pause();
-    else video.play().catch(() => document.body.classList.add('video-fallback'));
+    else if (document.body.classList.contains('experience-entered') && video.querySelector('source[src]')) {
+      video.play().catch(() => document.body.classList.add('video-fallback'));
+    }
   });
 
   video.addEventListener('playing', () => document.body.classList.remove('video-fallback'));
   video.addEventListener('error', () => document.body.classList.add('video-fallback'));
 
+  window.__shrkEntranceReady = true;
   if (window.location.hash && window.location.hash !== '#hero') {
     const deepLinkTarget = document.getElementById(window.location.hash.slice(1));
     startSilently(false);
@@ -312,6 +330,7 @@
     }
   } else {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (document.body.classList.contains('experience-entered')) startSilently(false);
     jumpToExperienceStart();
   }
   readScroll();
