@@ -18,8 +18,11 @@
     const r = gate.getBoundingClientRect(); w = r.width; h = r.height;
     if (!ctx || !w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const width = Math.round(w*dpr), height = Math.round(h*dpr);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width; canvas.height = height;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
   }
   function stop() {
     if (raf) cancelAnimationFrame(raf);
@@ -78,7 +81,13 @@
   enter.addEventListener('click',()=>{if(!reduce.matches) gate.classList.add('spotlight-entering')});
   const sync=()=>{
     if (!open() || reduce.matches) stop();
-    else {gate.classList.remove('spotlight-entering');size();}
+    else {
+      // Avoid writing the class attribute when it is already absent:
+      // the observer watches this very attribute, so an unconditional remove
+      // can feed an endless mutation loop when the fishing dialog closes.
+      if (gate.classList.contains('spotlight-entering')) gate.classList.remove('spotlight-entering');
+      size();
+    }
   };
   if ('ResizeObserver' in window) new ResizeObserver(size).observe(gate);
   else window.addEventListener('resize',size,{passive:true});
